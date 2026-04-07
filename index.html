@@ -1,0 +1,188 @@
+﻿<!DOCTYPE html> <!-- Indica que este archivo es HTML5. -->
+<html lang="es"> <!-- lang="es" le dice al navegador que el contenido está en español. -->
+<head>
+    <meta charset="UTF-8"> <!-- Define la codificación de caracteres de la página (UTF-8 es la más usada). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Hace que la página responda bien en pantallas pequeñas como móviles. -->
+    <title>Kensuga calculadora</title> <!-- Texto que aparece en la pestaña del navegador. -->
+    <style> /* Aquí empieza el CSS para dar estilo a la página. */
+        body {
+            display: flex; /* Convierte el cuerpo en un contenedor flexible. */
+            justify-content: center; /* Centra el contenido horizontalmente. */
+            align-items: center; /* Centra el contenido verticalmente. */
+            height: 100vh; /* Hace que el cuerpo ocupe todo el alto de la ventana. */
+            background-color: #f0f2f5; /* Color de fondo de toda la página. */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipos de letra usados. */
+            margin: 0; /* Elimina el espacio en blanco que el navegador aplica al body. */
+        }
+
+        .calculadora {
+            background-color: #ffffff; /* Fondo blanco para el contenedor de la calculadora. */
+            padding: 20px; /* Espacio interno alrededor del contenido. */
+            border-radius: 20px; /* Bordes redondeados del contenedor. */
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1); /* Sombra suave debajo del contenedor. */
+            width: 320px; /* Ancho fijo del panel de la calculadora. */
+        }
+
+        #pantalla {
+            width: 100%; /* Ocupa todo el ancho disponible dentro del contenedor. */
+            height: 60px; /* Altura de la pantalla donde se muestran los valores. */
+            font-size: 2rem; /* Tamaño grande del texto para facilitar lectura. */
+            text-align: right; /* Alinea los números a la derecha, como en una calculadora real. */
+            border: none; /* Elimina el borde predeterminado del input. */
+            background-color: #f8f9fa; /* Color de fondo claro para la pantalla. */
+            color: #333; /* Color del texto dentro de la pantalla. */
+            padding: 10px; /* Espacio interno alrededor del texto del input. */
+            box-sizing: border-box; /* Incluye el padding dentro del ancho total. */
+            border-radius: 10px; /* Bordes suaves en la pantalla. */
+            margin-bottom: 20px; /* Espacio entre la pantalla y los botones. */
+            outline: none; /* Elimina el contorno que aparece cuando está enfocado. */
+        }
+
+        .botones {
+            display: grid; /* Organiza los botones en una cuadrícula. */
+            grid-template-columns: repeat(4, 1fr); /* 4 columnas de igual tamaño. */
+            gap: 10px; /* Espacio entre cada botón. */
+        }
+
+        button {
+            height: 60px; /* Altura uniforme para todos los botones. */
+            border-radius: 12px; /* Bordes redondeados en cada botón. */
+            border: none; /* Quita el borde predeterminado de los botones. */
+            font-size: 1.2rem; /* Texto suficientemente grande para presionar. */
+            cursor: pointer; /* Cambia el cursor a mano cuando pasa por el botón. */
+            transition: all 0.2s ease; /* Suaviza el efecto de hover/active. */
+            background-color: #f1f3f5; /* Color estándar de fondo de botón. */
+            font-weight: 600; /* Texto un poco más grueso. */
+        }
+
+        button:hover {
+            background-color: #e9ecef; /* Cambia el color al pasar el mouse por encima. */
+            transform: translateY(-2px); /* Eleva ligeramente el botón. */
+        }
+
+        button:active {
+            transform: translateY(0); /* Deja el botón en posición normal al hacer clic. */
+        }
+
+        .operador {
+            background-color: #ff9500; /* Botones de operadores matemáticos como +,-,*,/. */
+            color: white; /* Texto blanco para buena legibilidad. */
+        }
+
+        .operador:hover {
+            background-color: #e68600; /* Color más oscuro al pasar el cursor. */
+        }
+
+        .especial {
+            background-color: #dee2e6; /* Botones especiales como borrar y porcentaje. */
+        }
+
+        .igual {
+            background-color: #34c759; /* Botón igual con color verde para destacarlo. */
+            color: white; /* Texto blanco para alta visibilidad. */
+            grid-column: span 2; /* Ocupa dos columnas para hacerse más ancho. */
+        }
+
+        .igual:hover {
+            background-color: #2da44e; /* Color verde más oscuro cuando está en hover. */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculadora"> <!-- Contenedor principal que agrupa toda la calculadora. -->
+        <!-- Pantalla salida -->
+        <!-- type="text" indica que es un campo de texto. id="pantalla" permite que JavaScript lo encuentre. -->
+        <!-- disabled evita que el usuario escriba directamente en la pantalla. -->
+        <input type="text" id="pantalla" disabled placeholder="0">
+
+        <!-- Botones -->
+        <!-- Cada botón usa onclick para llamar a una función JavaScript. -->
+        <!-- Esa función modifica el mismo elemento con id="pantalla" que definimos arriba. -->
+        <div class="botones"> <!-- Contenedor de botones con diseño en cuadrícula. -->
+            <button class="especial" onclick="limpiar()">C</button> <!-- El botón C llama a limpiar(): borra todo el texto de pantalla.value. -->
+            <button class="especial" onclick="borrarUno()">←</button> <!-- El botón ← llama a borrarUno(): elimina el último carácter de pantalla.value. -->
+            <button class="especial" onclick="agregar('%')">%</button> <!-- El botón % llama a agregar('%'): añade % al final de la pantalla. -->
+            <button class="operador" onclick="agregar('/')">/</button> <!-- El botón / llama a agregar('/'): agrega el operador división en pantalla.value. -->
+
+            <button onclick="agregar('7')">7</button> <!-- El botón 7 llama a agregar('7'): agrega el número 7 en pantalla. -->
+            <button onclick="agregar('8')">8</button> <!-- Agrega el número 8. -->
+            <button onclick="agregar('9')">9</button> <!-- Agrega el número 9. -->
+            <button class="operador" onclick="agregar('*')">×</button> <!-- El botón × llama a agregar('*'): agrega el operador multiplicación. -->
+
+            <button onclick="agregar('4')">4</button> <!-- Agrega el número 4. -->
+            <button onclick="agregar('5')">5</button> <!-- Agrega el número 5. -->
+            <button onclick="agregar('6')">6</button> <!-- Agrega el número 6. -->
+            <button class="operador" onclick="agregar('-')">-</button> <!-- El botón - agrega el operador resta. -->
+
+            <button onclick="agregar('1')">1</button> <!-- Agrega el número 1. -->
+            <button onclick="agregar('2')">2</button> <!-- Agrega el número 2. -->
+            <button onclick="agregar('3')">3</button> <!-- Agrega el número 3. -->
+            <button class="operador" onclick="agregar('+')">+</button> <!-- El botón + agrega el operador suma. -->
+
+            <button onclick="agregar('0')">0</button> <!-- Agrega el número 0. -->
+            <button onclick="agregar('.')">.</button> <!-- El botón . añade un punto decimal a pantalla.value. -->
+            <button class="igual" onclick="calcular()">=</button> <!-- El botón = llama a calcular(): evalúa toda la expresión en pantalla.value y muestra el resultado. -->
+        </div>
+    </div>
+
+
+    <script> <!-- Aquí va el código JavaScript que hace funcionar la calculadora. -->
+        // document.getElementById busca el elemento HTML que tiene el atributo id="pantalla".
+        // Esa es la misma pantalla que definimos arriba en el HTML.
+        // Con esta variable JavaScript puede leer y cambiar lo que se muestra en la pantalla.
+        const pantalla = document.getElementById('pantalla');
+
+        // Esta función recibe un valor cada vez que el usuario presiona un botón.
+        // El valor viene de los botones HTML, por ejemplo agregar('7') o agregar('+').
+        function agregar(valor) {
+            // pantalla.value contiene el texto actual de la caja de la calculadora.
+            // Si la pantalla solo tiene "0" y el usuario no escribe un punto decimal,
+            // reemplazamos ese 0 por el nuevo número para no crear valores como "07".
+            if (pantalla.value === '0' && valor !== '.') {
+                pantalla.value = valor; // Reemplaza el texto actual por el nuevo valor.
+            } else {
+                // Si ya hay un número o símbolo, agregamos el nuevo valor al final.
+                // Ejemplo: si hay "7+" y presionas "3", queda "7+3".
+                pantalla.value += valor;
+            }
+        }
+
+        function limpiar() {
+            // Esta función se activa con onclick="limpiar()" en el botón C.
+            // Borra todo el contenido de la pantalla para empezar de cero.
+            pantalla.value = '';
+        }
+
+        function borrarUno() {
+            // Esta función se activa con onclick="borrarUno()" en el botón ←.
+            // slice(0, -1) devuelve todos los caracteres menos el último.
+            // Si la pantalla tiene "123", queda "12".
+            pantalla.value = pantalla.value.slice(0, -1);
+        }
+
+        function calcular() {
+            // El botón = usa onclick="calcular()" y ejecuta esta función.
+            // El bloque try/catch controla errores si la expresión es inválida.
+            try {
+                // Broma: si el usuario escribe exactamente "2+2" mostramos "hola mundo".
+                if (pantalla.value === '2+2') {
+                    pantalla.value = 'hola mundo';
+                    return; // Salimos antes de evaluar con eval().
+                }
+
+                // eval() toma el texto de pantalla.value y lo interpreta como una operación.
+                // Por ejemplo "8*5" se convierte en 40.
+                const resultado = eval(pantalla.value);
+
+                // Después de calcular, reemplazamos la operación por el resultado.
+                pantalla.value = resultado;
+            } catch (error) {
+                // Si la operación no se puede evaluar, se muestra 'Error'.
+                pantalla.value = 'Error';
+            }
+        }
+    </script>
+
+</body>
+</html>
